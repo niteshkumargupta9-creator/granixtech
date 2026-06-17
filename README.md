@@ -1,4 +1,4 @@
-# Granix Tech Solutions — Official Website (v4)
+# Granix Tech Solutions — Official Website (v5)
 
 **Granix Tech Solutions Private Limited**
 Rake Specialist · NHAI-Grade Supplier · Bulk Logistics by Road & Rail
@@ -14,20 +14,17 @@ A single-file static website built for GitHub + Cloudflare Pages deployment.
 - `assets/img/` — high-resolution photos
 - `README.md` — this file
 
-### v4 changes
+### v5 changes (from v4)
 
-- **Hero photo opacity reduced** — the gradient overlay is lighter so the background photo (truck dispatching aggregate, dust cloud) is now clearly visible
-- **Hero text alignment fixed** — eyebrow tagline changed to "Rake Specialist · NHAI-Grade Supplier" so it no longer duplicates the logo's "GRANIX TECH SOLUTIONS PVT. LTD."
-- **CTA buttons no longer clipped** — hero content padding adjusted so "Enquire Now" / "Our Capabilities" sit above the stats bar
-- **Logo cleaned up** — removed the awkward gold square accent on the "GX" mark
-- **Photo identification card resized** — smaller and less intrusive in the bottom-right corner
-- **All low-res photos replaced** with the high-resolution photos you provided
-- **NEW: CC Patel Minerals LLP Crusher Plant section** added between Materials and Fleet — covers the partner crusher facility with:
-  - Wide banner photo of the Metso-equipped plant
-  - Strategic partnership intro + credentials grid (Equipment, Capacity, Grades, Certification)
-  - 3-up feature cards (Metso-Grade Crushing · Multi-Grade Screening · Inventory at Scale)
-  - "Produced grades" output chip strip showing all material grades
-  - 4-photo detail strip of plant exterior, conveyor, sample, machinery
+- **Gallery captions corrected** to match what's actually shown in each photo:
+  - Roller photo: "Bulk Unloading · 22-Wheeler · Site Delivery" → "Bed Compaction · Railway Track Prep · Roller"
+  - Railway track photo: "Rake Loading · NCR · 65mm Ballast · Daytime" → "Bed Compaction Complete · NCR Track Ready · Pre-Ballast"
+- **Director photos resized to proper 3:4 portrait ratio** — column width increased from 200px to 300px, aspect-ratio: 3/4 applied. Photos no longer look like tall narrow strips.
+- **About section photo broader and properly framed:**
+  - Visual container changed from 4:5 portrait to 1:1 square ratio
+  - Main photo width increased from 80% to 88%
+  - object-position: 30% center — anchors the crop toward the left so the founder sitting on the left side is now visible
+  - Source photo cropped to remove the OnePlus 13/Hasselblad watermark at the bottom
 
 ### Sections (in order)
 
@@ -35,7 +32,7 @@ A single-file static website built for GitHub + Cloudflare Pages deployment.
 2. Capabilities (Railway Rake · Material Supply · Bulk Logistics · NHAI/Flyash)
 3. By the Numbers (photo-bg KPI strip)
 4. Materials Portfolio
-5. **Partner Crusher Plant — CC Patel Minerals LLP** ← NEW
+5. Partner Crusher Plant — CC Patel Minerals LLP
 6. Fleet & Logistics
 7. Operations Gallery
 8. Our Journey (timeline 2017→2026)
@@ -113,14 +110,16 @@ Edit `index.html` or swap images in `assets/img/`, then push to GitHub — Cloud
 ## Tips
 
 **Change the hero banner photo?**
-Edit the line `<img src="assets/img/ops-truck-dust.jpg" ...>` in the hero section (~line 1820). Best alternatives in your assets:
+Edit the line `<img src="assets/img/ops-truck-dust.jpg" ...>` in the hero section. Best alternatives:
 - `ops-train-wagons.jpg` — Indian Railway wagons on track
-- `ops-rake-loading.jpg` — excavator loading ballast into rake
 - `ops-yard.jpg` — railway yard with material stockpiles
 - `ops-tipper-sunset.jpg` — golden hour truck shot
 
 **Change phone / email / address?**
 Search `index.html` for `granixtech@gmail.com` or `94158 13487`.
+
+**Replace the About section photo?**
+The About main photo is `ops-rake-side.jpg` (currently the office meeting). Replace this file with a new image of the same name, or edit the `<img src="assets/img/ops-rake-side.jpg">` reference in the About section.
 
 **Add a logo image?**
 Replace `<div class="logo-mark">GX</div>` in the nav with `<img src="assets/img/logo.png" />`.
@@ -130,4 +129,4 @@ Add GA snippet before `</head>`. For forms: Formspree or Web3Forms work with zer
 
 ---
 
-*Built from Granix Tech Solutions Company Profile — June 2026 (v4)*
+*Built from Granix Tech Solutions Company Profile — June 2026 (v5)*
