@@ -1,4 +1,4 @@
-# Granix Tech Solutions — Official Website (v3)
+# Granix Tech Solutions — Official Website (v4)
 
 **Granix Tech Solutions Private Limited**
 Rake Specialist · NHAI-Grade Supplier · Bulk Logistics by Road & Rail
@@ -11,36 +11,38 @@ CIN: U46632UP2026PTC242268
 A single-file static website built for GitHub + Cloudflare Pages deployment.
 
 - `index.html` — the entire website (HTML + CSS + JS in one file)
-- `assets/img/` — 27 photos extracted from the company profile PDF
+- `assets/img/` — high-resolution photos
 - `README.md` — this file
 
-### v3 design overview
+### v4 changes
 
-**Full-bleed banner hero** with the iconic railway rake loading photo as the homepage background — exactly the style used by L&T, Adani, and other top construction/infrastructure websites.
+- **Hero photo opacity reduced** — the gradient overlay is lighter so the background photo (truck dispatching aggregate, dust cloud) is now clearly visible
+- **Hero text alignment fixed** — eyebrow tagline changed to "Rake Specialist · NHAI-Grade Supplier" so it no longer duplicates the logo's "GRANIX TECH SOLUTIONS PVT. LTD."
+- **CTA buttons no longer clipped** — hero content padding adjusted so "Enquire Now" / "Our Capabilities" sit above the stats bar
+- **Logo cleaned up** — removed the awkward gold square accent on the "GX" mark
+- **Photo identification card resized** — smaller and less intrusive in the bottom-right corner
+- **All low-res photos replaced** with the high-resolution photos you provided
+- **NEW: CC Patel Minerals LLP Crusher Plant section** added between Materials and Fleet — covers the partner crusher facility with:
+  - Wide banner photo of the Metso-equipped plant
+  - Strategic partnership intro + credentials grid (Equipment, Capacity, Grades, Certification)
+  - 3-up feature cards (Metso-Grade Crushing · Multi-Grade Screening · Inventory at Scale)
+  - "Produced grades" output chip strip showing all material grades
+  - 4-photo detail strip of plant exterior, conveyor, sample, machinery
 
-- Big editorial photo banner covering the entire viewport
-- Strong serif headline ("Material that builds India by road & rail")
-- Eyebrow tagline + sub copy + chip tags + CTAs over the photo
-- Slow Ken Burns zoom on the banner for cinematic feel
-- Top-right corner: GPS coordinates (documentary signature)
-- Bottom-right: photo identification card (rake loading credit)
-- Left edge: vertical SCROLL indicator
-- Bottom: full-width stats bar (15+ years · 25 fleet · 100+ partners · 12+ EPC clients)
+### Sections (in order)
 
-Below the hero:
-- Scrolling client marquee
-- Editorial about section with offset photos + credentials grid
-- 4 capability cards with real photos as backdrops (no clip-art icons)
-- "By the Numbers" section with full-bleed photo background
-- Materials portfolio with featured 65mm ballast product card + 12-item industrial catalog
-- Fleet section with banner photo + stat cards + capability badges
-- Operations gallery in editorial masonry layout (10 photos)
-- Timeline (2017 → 2026)
-- Featured client cards + 10-name grid
-- Director cards with full bios
-- 6 differentiator cards
-- Contact section with reg details + CTA block
-- Footer with site map
+1. About Granix
+2. Capabilities (Railway Rake · Material Supply · Bulk Logistics · NHAI/Flyash)
+3. By the Numbers (photo-bg KPI strip)
+4. Materials Portfolio
+5. **Partner Crusher Plant — CC Patel Minerals LLP** ← NEW
+6. Fleet & Logistics
+7. Operations Gallery
+8. Our Journey (timeline 2017→2026)
+9. Clients
+10. Board of Directors
+11. Differentiators (Why Granix)
+12. Contact
 
 **Typography:** Fraunces (serif headlines) + Barlow Condensed (industrial labels) + Inter (body) + JetBrains Mono (technical codes).
 
@@ -52,112 +54,80 @@ Below the hero:
 
 ### Step 1 — Create a GitHub Repository
 
-1. Go to [github.com](https://github.com) and sign in (or create a free account)
+1. Go to [github.com](https://github.com) and sign in
 2. Click **New repository**
-3. Name it: `granix-website` (or anything you prefer)
-4. Set it to **Public** (required for Cloudflare Pages free tier)
+3. Name it: `granix-website` (or anything)
+4. Set it to **Public** (free Cloudflare Pages requires this)
 5. Click **Create repository**
 
 ### Step 2 — Upload Files to GitHub
 
-**Option A — Drag & Drop (easiest):**
-1. Open your new repository on GitHub
-2. Click **Add file → Upload files**
-3. Drag the entire contents of this folder (not the folder itself — its contents):
+**Drag & Drop (easiest):**
+1. Open your repo → Click **Add file → Upload files**
+2. Drag the contents of this folder (not the folder itself):
    - `index.html`
-   - `assets/` folder (with all images inside)
-4. Click **Commit changes**
+   - `assets/` folder
+3. Click **Commit changes**
 
-**Option B — Git CLI:**
+**Or via Git CLI:**
 ```bash
 git init
 git add .
-git commit -m "Initial commit — Granix Tech Solutions website"
+git commit -m "Initial commit"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/granix-website.git
 git push -u origin main
 ```
 
-> ⚠️ The folder structure must be exactly:
-> ```
-> index.html
-> assets/
->   img/
->     director-rudresh.jpg
->     director-peeyush.jpg
->     ops-1.jpg
->     ... (all other images)
-> ```
-
-### Step 3 — Deploy on Cloudflare Pages (Free)
+### Step 3 — Deploy on Cloudflare Pages
 
 1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) and sign in (free account)
-2. Click **Workers & Pages** in the left sidebar
-3. Click **Create application → Pages → Connect to Git**
-4. Connect your GitHub account if not already connected
-5. Select your `granix-website` repository
-6. **Build settings:**
+2. **Workers & Pages → Create application → Pages → Connect to Git**
+3. Connect GitHub, select your repo
+4. **Build settings:**
    - Framework preset: **None**
-   - Build command: *(leave blank)*
-   - Build output directory: `/` *(or leave blank)*
-7. Click **Save and Deploy**
+   - Build command: *(blank)*
+   - Output directory: `/` *(or blank)*
+5. **Save and Deploy**
 
-Cloudflare will deploy your site in ~1 minute and give you a free URL like:
-`https://granix-website.pages.dev`
+You'll get a free URL: `https://granix-website.pages.dev`
 
-### Step 4 — Add Your Custom Domain
+### Step 4 — Add Custom Domain
 
-Once you've bought a domain (e.g., `granixtech.in`):
+After buying a domain (e.g., `granixtech.in`):
 
-1. In Cloudflare Pages → your project → **Custom domains**
-2. Click **Set up a custom domain**
-3. Enter your domain name (e.g., `granixtech.in`)
-4. Follow the DNS instructions:
-   - Domain on Cloudflare: done automatically
-   - Domain on GoDaddy/BigRock/Namecheap: add a `CNAME` record pointing to your `.pages.dev` URL
+1. Cloudflare Pages → your project → **Custom domains**
+2. **Set up a custom domain** → enter domain
+3. Follow DNS instructions
 
-**Recommended domain names to check:**
-- `granixtech.in`
-- `granixindia.com`
-- `granixsupplier.in`
-- `granix.co.in`
+**Domain suggestions:** `granixtech.in`, `granixindia.com`, `granixsupplier.in`, `granix.co.in`
 
 ---
 
 ## Future Updates
 
-To update the website after the initial deployment:
-
-1. Edit `index.html` (or add/replace images in `assets/img/`)
-2. Upload to GitHub (drag-drop or git push)
-3. Cloudflare Pages automatically re-deploys within ~1 minute
-
-No manual deployment step needed after the initial setup.
+Edit `index.html` or swap images in `assets/img/`, then push to GitHub — Cloudflare auto-redeploys in ~1 minute.
 
 ---
 
-## Tips for the founder
+## Tips
 
-**Want to change the hero banner photo?**
-The hero uses `assets/img/ops-1.jpg` (railway rake loading). To swap, either:
-- Replace `ops-1.jpg` in the assets folder with a new photo of the same name, OR
-- Edit line ~1815 in `index.html` and change `src="assets/img/ops-1.jpg"` to any other photo in the assets folder.
+**Change the hero banner photo?**
+Edit the line `<img src="assets/img/ops-truck-dust.jpg" ...>` in the hero section (~line 1820). Best alternatives in your assets:
+- `ops-train-wagons.jpg` — Indian Railway wagons on track
+- `ops-rake-loading.jpg` — excavator loading ballast into rake
+- `ops-yard.jpg` — railway yard with material stockpiles
+- `ops-tipper-sunset.jpg` — golden hour truck shot
 
-Best hero photo candidates from your existing assets:
-- `ops-1.jpg` — railway rake loading (currently used, iconic)
-- `ops-2.jpg` — sunset tipper dispatch (dramatic golden hour)
-- `ops-3.jpg` — bulk aggregate dispatch
-- `fleet-trucks.jpg` — 18/22-wheeler trucks
+**Change phone / email / address?**
+Search `index.html` for `granixtech@gmail.com` or `94158 13487`.
 
-**Want to change phone / email / address?**
-Search `index.html` for `granixtech@gmail.com` or `94158 13487` — they appear in the contact section and footer.
+**Add a logo image?**
+Replace `<div class="logo-mark">GX</div>` in the nav with `<img src="assets/img/logo.png" />`.
 
-**Want to add a logo?**
-Replace the `<div class="logo-mark">GX</div>` in the nav with `<img src="assets/img/logo.png" />`. Recommended logo size: 80×80px transparent PNG.
-
-**Want to enable Google Analytics or contact form?**
-Add the GA snippet just before `</head>`. For a contact form, services like Formspree or Web3Forms work with zero server setup.
+**Enable Google Analytics / contact form?**
+Add GA snippet before `</head>`. For forms: Formspree or Web3Forms work with zero backend.
 
 ---
 
-*Website built from Granix Tech Solutions Company Profile — June 2026*
+*Built from Granix Tech Solutions Company Profile — June 2026 (v4)*

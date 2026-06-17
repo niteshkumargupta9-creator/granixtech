@@ -191,15 +191,6 @@
       color: var(--text);
       letter-spacing: -0.04em;
       box-shadow: 0 4px 12px -2px rgba(74,141,196,0.35);
-      position: relative;
-    }
-    .logo-mark::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; right: -2px;
-      width: 8px; height: 8px;
-      background: var(--gold);
-      border-radius: 1px;
     }
     .logo-text {
       display: flex; flex-direction: column;
@@ -262,8 +253,8 @@
     .hero {
       position: relative;
       height: 100vh;
-      min-height: 720px;
-      max-height: 920px;
+      min-height: 760px;
+      max-height: 980px;
       overflow: hidden;
     }
     /* Full-bleed banner photo + Ken Burns slow zoom */
@@ -277,27 +268,27 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
-      animation: kenburns 20s ease-in-out infinite alternate;
+      object-position: center 50%;
+      animation: kenburns 24s ease-in-out infinite alternate;
     }
     @keyframes kenburns {
-      0%   { transform: scale(1.0) translate(0, 0); }
-      100% { transform: scale(1.08) translate(-1%, -1%); }
+      0%   { transform: scale(1.0); }
+      100% { transform: scale(1.08); }
     }
-    /* Strong gradient overlay for legibility (left dark, right transparent) */
+    /* Lighter gradient overlay - photo is the hero */
     .hero-bg::after {
       content: '';
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(105deg,
-          rgba(5,13,23,0.92) 0%,
-          rgba(5,13,23,0.80) 30%,
-          rgba(5,13,23,0.55) 60%,
-          rgba(5,13,23,0.25) 100%),
+        linear-gradient(100deg,
+          rgba(5,13,23,0.78) 0%,
+          rgba(5,13,23,0.55) 30%,
+          rgba(5,13,23,0.25) 60%,
+          rgba(5,13,23,0.05) 100%),
         linear-gradient(to top,
-          rgba(5,13,23,0.6) 0%,
-          transparent 30%);
+          rgba(5,13,23,0.55) 0%,
+          rgba(5,13,23,0.0) 35%);
     }
 
     .hero-content {
@@ -310,33 +301,34 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-top: 100px;
-      padding-bottom: 140px;
+      padding-top: 110px;
+      padding-bottom: 180px;
     }
 
-    /* Top meta strip (above headline) */
+    /* Top meta strip */
     .hero-meta {
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
     .hero-meta-divider {
       width: 1px; height: 14px;
-      background: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.3);
     }
     .hero-meta-item {
       font-family: var(--f-mono);
       font-size: 0.7rem;
-      color: rgba(255,255,255,0.7);
+      color: rgba(255,255,255,0.78);
       letter-spacing: 0.06em;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
     }
     .hero-meta-item strong {
       color: var(--gold-light);
       font-weight: 500;
     }
 
-    /* Eyebrow tagline above headline */
+    /* Eyebrow tagline (no longer duplicates company name) */
     .hero-eyebrow-row {
       display: flex;
       align-items: center;
@@ -350,17 +342,18 @@
     }
     .hero-eyebrow-text {
       font-family: var(--f-display);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--gold);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
     }
 
     /* Main headline */
     .hero-title {
       font-family: var(--f-serif);
-      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      font-size: clamp(2.8rem, 6.8vw, 5.4rem);
       font-weight: 500;
       line-height: 0.98;
       letter-spacing: -0.025em;
@@ -368,7 +361,7 @@
       margin-bottom: 1.75rem;
       max-width: 820px;
       font-feature-settings: "ss01" on;
-      text-shadow: 0 2px 30px rgba(0,0,0,0.4);
+      text-shadow: 0 2px 24px rgba(0,0,0,0.55);
     }
     .hero-title em {
       font-style: italic;
@@ -379,18 +372,18 @@
 
     /* Sub text */
     .hero-sub {
-      font-size: 1.12rem;
-      color: rgba(255,255,255,0.88);
-      max-width: 580px;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.92);
+      max-width: 560px;
       margin-bottom: 2rem;
-      line-height: 1.65;
-      text-shadow: 0 1px 12px rgba(0,0,0,0.5);
+      line-height: 1.6;
+      text-shadow: 0 1px 14px rgba(0,0,0,0.7);
     }
 
     /* Tag chips */
     .hero-tags {
       display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
     .hero-tag {
       font-family: var(--f-display);
@@ -398,11 +391,11 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.32);
       color: #FFFFFF;
       padding: 0.5rem 0.95rem;
       border-radius: 2px;
-      background: rgba(5,13,23,0.4);
+      background: rgba(5,13,23,0.45);
       backdrop-filter: blur(8px);
     }
 
@@ -410,7 +403,7 @@
       display: flex; gap: 0.85rem; flex-wrap: wrap;
     }
 
-    /* Decorative corner metadata (signature element) */
+    /* Corner metadata */
     .hero-corner-tag {
       position: absolute;
       z-index: 2;
@@ -421,6 +414,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
     }
     .hero-corner-tag::before {
       content: '';
@@ -429,54 +423,54 @@
       background: var(--gold);
     }
     .hero-corner-tl {
-      top: 90px;
+      top: 96px;
       right: 2rem;
     }
 
-    /* Bottom-right photo identification card */
+    /* Photo identification card - smaller, less obtrusive */
     .hero-photo-card {
       position: absolute;
       z-index: 2;
-      bottom: 9rem;
+      bottom: 7.5rem;
       right: 2rem;
       background: rgba(5,13,23,0.7);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(200,160,74,0.4);
       border-left: 3px solid var(--gold);
-      padding: 1rem 1.25rem;
-      min-width: 220px;
-      max-width: 280px;
+      padding: 0.85rem 1.1rem;
+      max-width: 240px;
     }
     .hero-photo-card-tag {
       font-family: var(--f-mono);
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       color: var(--gold);
       letter-spacing: 0.1em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
     .hero-photo-card-title {
       font-family: var(--f-display);
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #FFFFFF;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
     }
     .hero-photo-card-sub {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: rgba(255,255,255,0.7);
       line-height: 1.45;
     }
 
-    /* Bottom stats bar over hero */
+    /* Bottom stats bar */
     .hero-stats-bar {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 2;
-      background: rgba(5,13,23,0.85);
+      background: rgba(5,13,23,0.88);
       backdrop-filter: blur(16px);
       border-top: 1px solid rgba(200,160,74,0.25);
     }
@@ -488,7 +482,7 @@
       grid-template-columns: repeat(4, 1fr);
     }
     .hero-stat {
-      padding: 1.5rem 1.5rem;
+      padding: 1.35rem 1.5rem;
       border-right: 1px solid rgba(255,255,255,0.08);
       display: flex;
       align-items: center;
@@ -515,14 +509,14 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.62);
       line-height: 1.3;
     }
 
     /* Scroll indicator */
     .hero-scroll {
       position: absolute;
-      bottom: 8.5rem;
+      bottom: 7.5rem;
       left: 2rem;
       z-index: 2;
       writing-mode: vertical-rl;
@@ -835,7 +829,7 @@
     .numbers-bg {
       position: absolute;
       inset: 0;
-      background-image: url('assets/img/ops-2.jpg');
+      background-image: url('assets/img/ops-yard.jpg');
       background-size: cover;
       background-position: center;
       filter: brightness(0.4) saturate(0.7);
@@ -1016,8 +1010,257 @@
     .mat-flyash-text strong { color: var(--text); font-weight: 600; }
 
     /* ═══════════════════════════════════════════════════════════
-       SECTION — FLEET (split layout with stats overlay)
+       SECTION — CC PATEL CRUSHER PLANT (partner facility)
     ═══════════════════════════════════════════════════════════ */
+    #crusher {
+      background: var(--bg-base);
+      position: relative;
+      overflow: hidden;
+    }
+    .crusher-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 3rem;
+    }
+    .crusher-partner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      background: rgba(200,160,74,0.05);
+    }
+    .crusher-intro-text {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 540px;
+    }
+    .crusher-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .crusher-meta-item {
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+    .crusher-meta-key {
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .crusher-meta-val {
+      font-family: var(--f-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    /* Hero photo of plant */
+    .crusher-banner {
+      position: relative;
+      aspect-ratio: 21/9;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 3rem;
+      border: 1px solid var(--border);
+    }
+    .crusher-banner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .crusher-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,13,23,0.85) 0%, rgba(5,13,23,0.25) 40%, transparent 70%);
+    }
+    .crusher-banner-overlay {
+      position: absolute;
+      bottom: 2rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+    }
+    .crusher-banner-label {
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .crusher-banner-name {
+      font-family: var(--f-serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 500;
+      color: #FFFFFF;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    .crusher-banner-spec {
+      font-family: var(--f-mono);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.08em;
+      text-align: right;
+      line-height: 1.7;
+    }
+    .crusher-banner-spec strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* Feature grid - what the plant does */
+    .crusher-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .crusher-feature {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .crusher-feature img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .crusher-feature:hover img { transform: scale(1.05); }
+    .crusher-feature::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,13,23,0.92) 0%, rgba(5,13,23,0.4) 45%, transparent 70%);
+    }
+    .crusher-feature-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.75rem 1.5rem;
+      z-index: 1;
+    }
+    .crusher-feature-num {
+      font-family: var(--f-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.6rem;
+    }
+    .crusher-feature-title {
+      font-family: var(--f-serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .crusher-feature-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+    }
+
+    /* Output materials strip */
+    .crusher-output {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .crusher-output-title {
+      font-family: var(--f-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .crusher-output-sub {
+      font-family: var(--f-mono);
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .crusher-output-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .crusher-output-chip {
+      font-family: var(--f-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-mid);
+      color: var(--text);
+      border-radius: 2px;
+    }
+    .crusher-output-chip strong {
+      color: var(--blue-light);
+      font-weight: 700;
+    }
+
+    /* Gallery strip — plant up-close */
+    .crusher-detail-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .crusher-detail {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .crusher-detail img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .crusher-detail:hover img { transform: scale(1.06); }
+    .crusher-detail-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.25rem 0.85rem 0.65rem;
+      background: linear-gradient(transparent, rgba(5,13,23,0.95));
+      font-family: var(--f-mono);
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.08em;
+    }
     #fleet {
       background: var(--bg-base);
     }
@@ -1506,7 +1749,7 @@
       position: absolute;
       top: 0; right: 0;
       width: 50%; height: 100%;
-      background-image: url('assets/img/ops-3.jpg');
+      background-image: url('assets/img/ops-rake-loading.jpg');
       background-size: cover;
       background-position: center;
       opacity: 0.18;
@@ -1734,6 +1977,12 @@
       .footer-top { grid-template-columns: 1fr 1fr; }
       .timeline-row { grid-template-columns: 1fr; gap: 1rem; }
       .fleet-stats-row { grid-template-columns: 1fr; }
+      .crusher-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .crusher-features { grid-template-columns: 1fr; }
+      .crusher-output { grid-template-columns: 1fr; gap: 1.5rem; }
+      .crusher-detail-row { grid-template-columns: repeat(2, 1fr); }
+      .crusher-banner-overlay { flex-direction: column; align-items: flex-start; gap: 1rem; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; }
+      .crusher-banner-spec { text-align: left; }
       #contact::before { display: none; }
     }
     @media (max-width: 768px) {
@@ -1809,6 +2058,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#materials">Materials</a></li>
+      <li><a href="#crusher">Plant</a></li>
       <li><a href="#fleet">Fleet</a></li>
       <li><a href="#clients">Clients</a></li>
       <li><a href="#gallery">Gallery</a></li>
@@ -1825,7 +2075,7 @@
 
   <!-- Full-bleed banner photo -->
   <div class="hero-bg">
-    <img src="assets/img/ops-1.jpg" alt="Indian Railway NCR rake loading — 65mm ballast dispatch by Granix Tech Solutions" />
+    <img src="assets/img/ops-truck-dust.jpg" alt="Granix Tech Solutions — bulk aggregate dispatch by 22-wheeler tipper at active project site" />
   </div>
 
   <!-- Decorative top-right metadata coordinate -->
@@ -1840,9 +2090,9 @@
 
   <!-- Bottom-right photo identification card -->
   <div class="hero-photo-card">
-    <div class="hero-photo-card-tag">[ FIELD · RAKE-001 / NCR ]</div>
-    <div class="hero-photo-card-title">65mm Ballast Rake Loading</div>
-    <div class="hero-photo-card-sub">Indian Railway NCR · live from active site</div>
+    <div class="hero-photo-card-tag">[ FIELD · DSP-22 / EPC ]</div>
+    <div class="hero-photo-card-title">Bulk Aggregate Dispatch</div>
+    <div class="hero-photo-card-sub">22-Wheeler Tipper · Active EPC Site</div>
   </div>
 
   <!-- Content overlay -->
@@ -1858,7 +2108,7 @@
 
     <div class="hero-eyebrow-row">
       <span class="hero-eyebrow-line"></span>
-      <span class="hero-eyebrow-text">Granix Tech Solutions Pvt. Ltd.</span>
+      <span class="hero-eyebrow-text">Rake Specialist · NHAI-Grade Supplier</span>
     </div>
 
     <h1 class="hero-title">
@@ -1950,10 +2200,10 @@
       <!-- Visual -->
       <div class="about-visual">
         <div class="about-photo-main">
-          <img src="assets/img/site-2.jpg" alt="Railway rake wagons loaded with 65mm ballast" loading="lazy" />
+          <img src="assets/img/ops-rake-side.jpg" alt="Railway rake wagons loaded with 65mm ballast" loading="lazy" />
         </div>
         <div class="about-photo-accent">
-          <img src="assets/img/ops-2.jpg" alt="Bulk aggregate dispatch at sunset" loading="lazy" />
+          <img src="assets/img/mat-ballast-hand.jpg" alt="Crushed stone ballast — quality check on-site" loading="lazy" />
         </div>
         <div class="about-badge">
           <div class="about-badge-num">2017</div>
@@ -2004,7 +2254,7 @@
 
     <div class="cap-grid">
       <div class="cap-card">
-        <img src="assets/img/ops-1.jpg" alt="Indian Railway NCR rake loading" loading="lazy" />
+        <img src="assets/img/ops-train-wagons.jpg" alt="Indian Railway NCR rake loading" loading="lazy" />
         <div class="cap-card-overlay"></div>
         <div class="cap-card-tag">RAKE-001 · NCR</div>
         <div class="cap-card-content">
@@ -2017,7 +2267,7 @@
       </div>
 
       <div class="cap-card">
-        <img src="assets/img/site-6.jpg" alt="Construction aggregate dispatch from quarry" loading="lazy" />
+        <img src="assets/img/mat-ballast-hand.jpg" alt="Construction aggregate dispatch from quarry" loading="lazy" />
         <div class="cap-card-overlay"></div>
         <div class="cap-card-tag">MAT-FULL · CRUSHED</div>
         <div class="cap-card-content">
@@ -2030,7 +2280,7 @@
       </div>
 
       <div class="cap-card">
-        <img src="assets/img/fleet-trucks.jpg" alt="18 and 22 wheeler trailers and tippers" loading="lazy" />
+        <img src="assets/img/ops-tipper-sunset.jpg" alt="18 and 22 wheeler trailers and tippers" loading="lazy" />
         <div class="cap-card-overlay"></div>
         <div class="cap-card-tag">FLT-22 · LONG-HAUL</div>
         <div class="cap-card-content">
@@ -2043,7 +2293,7 @@
       </div>
 
       <div class="cap-card">
-        <img src="assets/img/ops-4.jpg" alt="Night-shift bulk material dispatch" loading="lazy" />
+        <img src="assets/img/site-roller.jpg" alt="Night-shift bulk material dispatch" loading="lazy" />
         <div class="cap-card-overlay"></div>
         <div class="cap-card-tag">NHAI-GRADE · 24×7</div>
         <div class="cap-card-content">
@@ -2102,7 +2352,7 @@
 
     <div class="mat-layout">
       <div class="mat-featured">
-        <img class="mat-featured-img" src="assets/img/site-15.jpg" alt="65mm railway ballast — close-up of graded stone" loading="lazy" />
+        <img class="mat-featured-img" src="assets/img/mat-texture-65.jpg" alt="65mm railway ballast — close-up of graded stone" loading="lazy" />
         <div class="mat-featured-card">
           <div class="mat-featured-tag">SIGNATURE PRODUCT · RLY-65</div>
           <div class="mat-featured-name">65mm Railway Ballast</div>
@@ -2207,18 +2457,140 @@
   </div>
 </section>
 
+<!-- ═══ CC PATEL CRUSHER PLANT (Partner Facility) ════════════════ -->
+<section class="section" id="crusher">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-head-num">05 / Partner Crusher Plant</div>
+      <h2 class="section-title">Material at source. <em>Backed by CC Patel Minerals LLP.</em></h2>
+      <p class="section-sub">Granix's partner crusher facility — a Metso-equipped plant producing graded aggregates, ballast, and sub-base material to railway and NHAI specification. This is what "material at source" looks like.</p>
+    </div>
+
+    <!-- Plant hero banner -->
+    <div class="crusher-banner">
+      <img src="assets/img/ccp-plant-hero.jpg" alt="CC Patel Minerals LLP — partner crusher plant with Metso-equipped crushing line" loading="lazy" />
+      <div class="crusher-banner-overlay">
+        <div>
+          <div class="crusher-banner-label">[ PARTNER FACILITY · CCP-01 ]</div>
+          <h3 class="crusher-banner-name">CC Patel Minerals LLP</h3>
+        </div>
+        <div class="crusher-banner-spec">
+          <strong>METSO-EQUIPPED</strong><br>
+          PRIMARY · SECONDARY · TERTIARY<br>
+          CRUSHING LINE
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro split -->
+    <div class="crusher-intro">
+      <div>
+        <span class="crusher-partner-tag">[ STRATEGIC PARTNERSHIP ]</span>
+        <p class="crusher-intro-text">
+          CC Patel Minerals LLP is Granix's anchor crusher-plant partner — a fully operational, Metso-equipped crushing facility producing the full grade range from primary stone to fine aggregates. Direct partnership means material at source: grade certainty, price stability, and zero supply-chain bottleneck for every contract Granix takes on.
+        </p>
+      </div>
+      <div class="crusher-meta">
+        <div class="crusher-meta-item">
+          <div class="crusher-meta-key">EQUIPMENT</div>
+          <div class="crusher-meta-val">Metso Crushing Line</div>
+        </div>
+        <div class="crusher-meta-item">
+          <div class="crusher-meta-key">CAPACITY</div>
+          <div class="crusher-meta-val">Multi-stage Output</div>
+        </div>
+        <div class="crusher-meta-item">
+          <div class="crusher-meta-key">GRADES</div>
+          <div class="crusher-meta-val">65 / 40 / 20 / 10 / 6mm</div>
+        </div>
+        <div class="crusher-meta-item">
+          <div class="crusher-meta-key">CERTIFICATION</div>
+          <div class="crusher-meta-val">NHAI &amp; Railway Spec</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-up feature cards -->
+    <div class="crusher-features">
+      <div class="crusher-feature">
+        <img src="assets/img/ccp-crusher-cone.jpg" alt="Metso cone crusher in operation at CC Patel plant" loading="lazy" />
+        <div class="crusher-feature-content">
+          <div class="crusher-feature-num">01 / CRUSHING</div>
+          <h3 class="crusher-feature-title">Metso-Grade Crushing</h3>
+          <p class="crusher-feature-desc">Primary, secondary, and tertiary Metso crushing units — purpose-engineered for hard-stone aggregate production at scale.</p>
+        </div>
+      </div>
+      <div class="crusher-feature">
+        <img src="assets/img/ccp-conveyor.jpg" alt="Material screening and conveyor system at CC Patel crusher plant" loading="lazy" />
+        <div class="crusher-feature-content">
+          <div class="crusher-feature-num">02 / SCREENING</div>
+          <h3 class="crusher-feature-title">Multi-Grade Screening</h3>
+          <p class="crusher-feature-desc">Integrated conveyor and screening line separates output into precise size grades — 65mm ballast to 6mm fine aggregate — to NHAI and railway specification.</p>
+        </div>
+      </div>
+      <div class="crusher-feature">
+        <img src="assets/img/ccp-stockpile-1.jpg" alt="Aggregate stockpiles at CC Patel Minerals plant" loading="lazy" />
+        <div class="crusher-feature-content">
+          <div class="crusher-feature-num">03 / STOCKPILE</div>
+          <h3 class="crusher-feature-title">Inventory at Scale</h3>
+          <p class="crusher-feature-desc">Graded stockpiles on-site mean ready dispatch — no waiting on the open market, no grade compromise, supply continuity for every Granix contract.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output materials -->
+    <div class="crusher-output">
+      <div>
+        <div class="crusher-output-sub">[ PRODUCED GRADES ]</div>
+        <h3 class="crusher-output-title">Every grade Granix supplies — produced here.</h3>
+      </div>
+      <div class="crusher-output-list">
+        <span class="crusher-output-chip"><strong>65mm</strong> Railway Ballast</span>
+        <span class="crusher-output-chip"><strong>40mm</strong> Coarse Aggregate</span>
+        <span class="crusher-output-chip"><strong>20mm</strong> Coarse Aggregate</span>
+        <span class="crusher-output-chip"><strong>10mm</strong> Coarse Aggregate</span>
+        <span class="crusher-output-chip"><strong>6mm</strong> Fine Aggregate</span>
+        <span class="crusher-output-chip"><strong>GSB</strong></span>
+        <span class="crusher-output-chip"><strong>WMM</strong></span>
+        <span class="crusher-output-chip"><strong>Stone Dust</strong></span>
+      </div>
+    </div>
+
+    <!-- Detail strip -->
+    <div class="crusher-detail-row">
+      <div class="crusher-detail">
+        <img src="assets/img/ccp-plant-side.jpg" alt="CC Patel plant — side view of crushing line" loading="lazy" />
+        <div class="crusher-detail-label">PLANT EXTERIOR · CCP-01</div>
+      </div>
+      <div class="crusher-detail">
+        <img src="assets/img/ccp-conveyor-belt.jpg" alt="Material on conveyor belt heading to stockpile" loading="lazy" />
+        <div class="crusher-detail-label">CONVEYOR · MAT-IN-MOTION</div>
+      </div>
+      <div class="crusher-detail">
+        <img src="assets/img/ccp-sample-hand.jpg" alt="Hand sample of crushed aggregate from CC Patel plant" loading="lazy" />
+        <div class="crusher-detail-label">GRADE SAMPLE · 40mm</div>
+      </div>
+      <div class="crusher-detail">
+        <img src="assets/img/ccp-machinery.jpg" alt="CC Patel crusher and screening machinery" loading="lazy" />
+        <div class="crusher-detail-label">MACHINERY · METSO LINE</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ═══ FLEET ═══════════════════════════════════════════════════ -->
 <section class="section" id="fleet">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">05 / Fleet &amp; Logistics</div>
+      <div class="section-head-num">06 / Fleet &amp; Logistics</div>
       <h2 class="section-title">Built for volume. <em>Built for schedules.</em></h2>
       <p class="section-sub">Own fleet under direct control for priority dispatch, backed by 100+ partner transporters that scale with project demand. GPS-tracked, 24×7.</p>
     </div>
 
     <!-- Featured photo banner -->
     <div class="fleet-feature">
-      <img src="assets/img/fleet-trucks.jpg" alt="18 and 22-wheeler tippers and trailers" loading="lazy" />
+      <img src="assets/img/ops-truck-dust.jpg" alt="18 and 22-wheeler tippers and trailers" loading="lazy" />
       <div class="fleet-feature-content">
         <div class="fleet-feature-tag">FLT-PRIMARY · 18·22 WHL</div>
         <h3 class="fleet-feature-title">Long-haul, high-volume tippers &amp; trailers.</h3>
@@ -2274,77 +2646,77 @@
 <section class="section" id="gallery">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">06 / Operations Gallery</div>
+      <div class="section-head-num">07 / Operations Gallery</div>
       <h2 class="section-title">Material in motion. <em>Live from the field.</em></h2>
       <p class="section-sub">Railway rake loading, aggregate dispatch, crusher operations, and round-the-clock truck movements — captured at active sites across Uttar Pradesh and beyond.</p>
     </div>
 
     <div class="gallery-grid">
       <div class="gallery-cell g-tall">
-        <img src="assets/img/ops-1.jpg" alt="Railway rake loading at Indian Railway NCR" loading="lazy" />
+        <img src="assets/img/ops-rake-loading.jpg" alt="Railway rake loading at Indian Railway NCR" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Rake Loading</div>
           <div class="gallery-cell-sub">NCR · 65mm Ballast · Daytime</div>
         </div>
       </div>
       <div class="gallery-cell g-wide">
-        <img src="assets/img/ops-2.jpg" alt="Aggregate dispatch at sunset" loading="lazy" />
+        <img src="assets/img/ops-tipper-sunset.jpg" alt="Aggregate dispatch at sunset" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Aggregate Dispatch</div>
           <div class="gallery-cell-sub">Sunset · Tipper · Staging Yard</div>
         </div>
       </div>
       <div class="gallery-cell g-sq">
-        <img src="assets/img/site-1.jpg" alt="Bulk unloading at site" loading="lazy" />
+        <img src="assets/img/site-roller.jpg" alt="Bulk unloading at site" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Bulk Unloading</div>
           <div class="gallery-cell-sub">22-Wheeler · Site Delivery</div>
         </div>
       </div>
       <div class="gallery-cell g-md">
-        <img src="assets/img/site-6.jpg" alt="Tipper dumping crushed aggregate" loading="lazy" />
+        <img src="assets/img/team-meeting-1.jpg" alt="Tipper dumping crushed aggregate" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Site Delivery</div>
           <div class="gallery-cell-sub">Crushed Aggregate · Dusk</div>
         </div>
       </div>
       <div class="gallery-cell g-md">
-        <img src="assets/img/ops-3.jpg" alt="Daytime aggregate dumping" loading="lazy" />
+        <img src="assets/img/ops-yard.jpg" alt="Daytime aggregate dumping" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Daytime Dispatch</div>
           <div class="gallery-cell-sub">Tipper · Project Site</div>
         </div>
       </div>
       <div class="gallery-cell g-sq">
-        <img src="assets/img/site-7.jpg" alt="Quality check at railway site" loading="lazy" />
+        <img src="assets/img/team-survey.jpg" alt="Quality check at railway site" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Quality Check</div>
           <div class="gallery-cell-sub">Grade Verification</div>
         </div>
       </div>
       <div class="gallery-cell g-wide">
-        <img src="assets/img/ops-4.jpg" alt="Night-shift dispatch operations" loading="lazy" />
+        <img src="assets/img/ops-night-load.jpg" alt="Night-shift dispatch operations" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Night Operations</div>
           <div class="gallery-cell-sub">24×7 · Dispatch Window</div>
         </div>
       </div>
       <div class="gallery-cell g-sq">
-        <img src="assets/img/site-11.jpg" alt="Railway site ballast spreading" loading="lazy" />
+        <img src="assets/img/site-survey-1.jpg" alt="Railway site ballast spreading" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Ballast Spread</div>
           <div class="gallery-cell-sub">Track Work · NCR</div>
         </div>
       </div>
       <div class="gallery-cell g-md">
-        <img src="assets/img/site-2.jpg" alt="Railway wagon loaded with ballast" loading="lazy" />
+        <img src="assets/img/ops-train-wagons.jpg" alt="Railway wagon loaded with ballast" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Rake Yard</div>
           <div class="gallery-cell-sub">Wagons Loaded · Departure</div>
         </div>
       </div>
       <div class="gallery-cell g-bottom-wide">
-        <img src="assets/img/fleet-lineup.jpg" alt="Railway site overview at dawn" loading="lazy" />
+        <img src="assets/img/ops-yard.jpg" alt="Railway site overview at dawn" loading="lazy" />
         <div class="gallery-cell-meta">
           <div class="gallery-cell-label">Site Overview — NCR Yard</div>
           <div class="gallery-cell-sub">Material Stacked · Pre-Dispatch · Dawn</div>
@@ -2358,7 +2730,7 @@
 <section class="section" id="timeline">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">07 / Our Journey</div>
+      <div class="section-head-num">08 / Our Journey</div>
       <h2 class="section-title">Eight years on the ground.</h2>
     </div>
     <div class="timeline-quote">
@@ -2413,7 +2785,7 @@
 <section class="section" id="clients">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">08 / Clients</div>
+      <div class="section-head-num">09 / Clients</div>
       <h2 class="section-title">Trusted by <em>industry giants.</em></h2>
       <p class="section-sub">Material, rakes, and bulk logistics for India's leading EPC contractors, PSUs, railway zones, and infrastructure developers.</p>
     </div>
@@ -2492,7 +2864,7 @@
 <section class="section" id="directors">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">09 / Board of Directors</div>
+      <div class="section-head-num">10 / Board of Directors</div>
       <h2 class="section-title">Promoter <em>leadership.</em></h2>
       <p class="section-sub">Hands-on direction from two seasoned operators in construction, mining, and bulk logistics.</p>
     </div>
@@ -2535,7 +2907,7 @@
 <section class="section" id="why">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">10 / Differentiators</div>
+      <div class="section-head-num">11 / Differentiators</div>
       <h2 class="section-title">Why choose <em>Granix.</em></h2>
       <p class="section-sub">Six advantages that separate a rake-specialist partner from a general trader.</p>
     </div>
@@ -2578,7 +2950,7 @@
 <section class="section" id="contact">
   <div class="section-inner">
     <div class="section-head">
-      <div class="section-head-num">11 / Contact</div>
+      <div class="section-head-num">12 / Contact</div>
       <h2 class="section-title">Let's build <em>together.</em></h2>
       <p class="section-sub">We welcome the opportunity to discuss your project requirements and demonstrate how Granix can be your supply and rake-logistics partner.</p>
     </div>
@@ -2659,6 +3031,7 @@
         <h4>Capabilities</h4>
         <a href="#capabilities">Railway Rake</a>
         <a href="#materials">Aggregates &amp; Ballast</a>
+        <a href="#crusher">Partner Crusher Plant</a>
         <a href="#fleet">Bulk Logistics</a>
         <a href="#capabilities">Flyash / Pond-ash</a>
       </div>
@@ -2705,7 +3078,7 @@
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-  document.querySelectorAll('.cap-card, .mat-item, .why-card, .client-card, .gallery-cell, .timeline-row, .num-cell, .fleet-stat, .dir-card, .client-feat').forEach(el => {
+  document.querySelectorAll('.cap-card, .mat-item, .why-card, .client-card, .gallery-cell, .timeline-row, .num-cell, .fleet-stat, .dir-card, .client-feat, .crusher-feature, .crusher-detail, .crusher-meta-item').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(24px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1)';
